@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Clinic Records Management System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div class="brand-text">
+          <h1>ClinicCare</h1>
+          <span> Records System</span>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/index.html" class="active">Dashboard</a></li>
+        <li><a href="/patients.html">Patients</a></li>
+        <li><a href="/doctors.html">Doctors</a></li>
+        <li><a href="/appointments.html">Appointments</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Clinic Dashboard</h2>
+          <p>Live overview of patients, doctors, and appointment workload</p>
+        </div>
+      </div>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Patients</div>
+          <div class="stat-value" id="total-patients">-</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">Total Doctors</div>
+          <div class="stat-value" id="total-doctors">-</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Total Appointments</div>
+          <div class="stat-value" id="total-appointments">-</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Appointments per Doctor </h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Total Appointments</th>
+                <th>Scheduled</th>
+                <th>Completed</th>
+                <th>Cancelled</th>
+              </tr>
+            </thead>
+            <tbody id="doctor-stats-body">
+              <tr>
+                <td colspan="6" class="empty-state">Loading dashboard statistics...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
+

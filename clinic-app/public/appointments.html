@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments | Clinic Records Management System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div class="brand-text">
+          <h1>ClinicCare</h1>
+          <span>Records System</span>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/index.html">Dashboard</a></li>
+        <li><a href="/patients.html">Patients</a></li>
+        <li><a href="/doctors.html">Doctors</a></li>
+        <li><a href="/appointments.html" class="active">Appointments</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Appointments Management</h2>
+          <p>Schedule visits linking patients and doctors</p>
+        </div>
+      </div>
+
+      <!-- Add Appointment Form -->
+      <section class="card">
+        <h3 class="card-title">Schedule New Appointment</h3>
+        <form id="add-appointment-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="appointment-patient">Patient *</label>
+              <select id="appointment-patient" required>
+                <option value="">Select Patient</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="appointment-doctor">Doctor *</label>
+              <select id="appointment-doctor" required>
+                <option value="">Select Doctor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="appointment-date">Date *</label>
+              <input type="date" id="appointment-date" required />
+            </div>
+            <div class="form-group">
+              <label for="appointment-time">Time *</label>
+              <input type="time" id="appointment-time" required />
+            </div>
+            <div class="form-group">
+              <label for="appointment-status">Status *</label>
+              <select id="appointment-status" required>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="appointment-reason">Reason for Visit *</label>
+              <input type="text" id="appointment-reason" required placeholder="e.g. Routine checkup" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-add">+ Schedule Appointment</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Appointments Table -->
+      <section class="card">
+        <div class="table-toolbar">
+          <h3 class="card-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+            Appointment Schedule
+          </h3>
+          <div class="search-box">
+            <input type="text" id="appointment-search" placeholder="Search by patient or doctor name..." />
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-table-body">
+              <tr>
+                <td colspan="8" class="empty-state">Loading appointments...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Appointment Modal -->
+  <div id="edit-appointment-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Appointment</h3>
+        <button type="button" class="modal-close" id="close-appointment-modal">&times;</button>
+      </div>
+      <form id="edit-appointment-form" novalidate>
+        <input type="hidden" id="edit-appointment-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-appointment-patient">Patient *</label>
+            <select id="edit-appointment-patient" required></select>
+          </div>
+          <div class="form-group">
+            <label for="edit-appointment-doctor">Doctor *</label>
+            <select id="edit-appointment-doctor" required></select>
+          </div>
+          <div class="form-group">
+            <label for="edit-appointment-date">Date *</label>
+            <input type="date" id="edit-appointment-date" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-appointment-time">Time *</label>
+            <input type="time" id="edit-appointment-time" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-appointment-status">Status *</label>
+            <select id="edit-appointment-status" required>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-appointment-reason">Reason for Visit *</label>
+            <input type="text" id="edit-appointment-reason" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-edit">Save Changes</button>
+          <button type="button" class="btn btn-neutral" id="cancel-appointment-modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/appointments.js"></script>
+</body>
+</html>
+

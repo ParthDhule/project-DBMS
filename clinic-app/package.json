@@ -1,0 +1,24 @@
+{
+  "name": "clinic-records-management-system",
+  "version": "1.0.0",
+  "description": "Clinic Records Management System built with Node.js, Express, MySQL (mysql2), and vanilla HTML/CSS/JS for a college DBMS project.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "dbms",
+    "clinic",
+    "mysql",
+    "express",
+    "crud"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "mysql2": "^3.11.3"
+  }
+}
+
